@@ -11,7 +11,7 @@ namespace DepoSevkiyatSistemi.Strategies
 
         protected override IEnumerable<StokPartisi> PartileriSirala(IEnumerable<StokPartisi> partiler)
         {
-            return partiler.OrderBy(p => p.GirisTarihi);   // en eski önce
+            return partiler.OrderBy(p => p.GirisTarihi);
         }
     }
 }

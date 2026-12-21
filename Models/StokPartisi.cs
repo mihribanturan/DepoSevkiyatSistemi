@@ -14,7 +14,6 @@ namespace DepoSevkiyatSistemi.Models
 
         public int Miktar => _miktar;
 
-        // Veritabanından okurken kullanılır (miktar 0 olabilir)
         public StokPartisi(int id, Urun urun, int miktar, DateTime girisTarihi, Lokasyon lokasyon)
         {
             if (miktar < 0)
@@ -26,7 +25,6 @@ namespace DepoSevkiyatSistemi.Models
             Lokasyon = lokasyon ?? throw new ArgumentNullException(nameof(lokasyon));
         }
 
-        // Yeni stok girişi için: miktar sıfırdan büyük olmalı
         public StokPartisi(Urun urun, int miktar, DateTime girisTarihi, Lokasyon lokasyon)
             : this(0, urun, miktar, girisTarihi, lokasyon)
         {

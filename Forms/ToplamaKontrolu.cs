@@ -22,8 +22,6 @@ namespace DepoSevkiyatSistemi.Forms
             InitializeComponent();
             GridStili.Uygula(dgvToplama);
 
-            // Polimorfizm: ComboBox'a ToplamaStratejisi türünde nesneler ekleniyor.
-            // Görünen yazı, her sınıfın ToString() (yani Ad) değerinden gelir.
             cmbStrateji.Items.Add(new FifoStratejisi());
             cmbStrateji.Items.Add(new LifoStratejisi());
             cmbStrateji.SelectedIndex = 0;
@@ -46,7 +44,6 @@ namespace DepoSevkiyatSistemi.Forms
                 if (cmbSiparis.SelectedItem is not Siparis siparis)
                     throw new GecersizSiparisException("Toplanacak bekleyen sipariş yok.");
 
-                // Hangi strateji seçilirse seçilsin aynı çağrı yapılır (polimorfizm)
                 var strateji = (ToplamaStratejisi)cmbStrateji.SelectedItem!;
                 var liste = _servis.ToplamaListesiOlustur(siparis, strateji);
 

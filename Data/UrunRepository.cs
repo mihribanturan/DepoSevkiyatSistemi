@@ -42,7 +42,6 @@ namespace DepoSevkiyatSistemi.Data
                     "INSERT INTO Urunler (Barkod, Ad) OUTPUT INSERTED.Id VALUES (@barkod, @ad)",
                     baglanti);
 
-                // Parametreli sorgu: SQL injection'a karşı koruma
                 komut.Parameters.AddWithValue("@barkod", urun.Barkod);
                 komut.Parameters.AddWithValue("@ad", urun.Ad);
 
@@ -51,7 +50,6 @@ namespace DepoSevkiyatSistemi.Data
             }
             catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
             {
-                // UNIQUE kuralı ihlali: aynı barkod var
                 throw new ArgumentException("Bu barkod zaten kayıtlı.");
             }
             catch (SqlException ex)

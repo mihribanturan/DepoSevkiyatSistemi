@@ -10,16 +10,12 @@ namespace DepoSevkiyatSistemi.Strategies
     {
         public abstract string Ad { get; }
 
-        // Alt sınıflar sadece sıralamayı belirler
         protected abstract IEnumerable<StokPartisi> PartileriSirala(IEnumerable<StokPartisi> partiler);
 
-        // Ortak algoritma: tekrar yok, her strateji bunu kullanır
         public List<ToplamaSatiri> SatirlariOlustur(Siparis siparis, IEnumerable<StokPartisi> tumPartiler)
         {
             var satirlar = new List<ToplamaSatiri>();
             var partiListesi = tumPartiler.ToList();
-
-            // Aynı ürün birden fazla kalemde geçse bile toplam ihtiyaç tek seferde hesaplanır
             var ihtiyaclar = siparis.Kalemler
                .GroupBy(k => k.Urun.Id)
                .Select(g => new { Urun = g.First().Urun, Miktar = g.Sum(k => k.Miktar) });
@@ -28,7 +24,7 @@ namespace DepoSevkiyatSistemi.Strategies
             {
                 var urunPartileri = partiListesi
                     .Where(p => p.Urun.Id == ihtiyac.Urun.Id && p.Miktar > 0)
-                    .ToList();   // ToList: sorgu bir kez çalışsın
+                    .ToList();  
 
                 int mevcut = urunPartileri.Sum(p => p.Miktar);
                 if (mevcut < ihtiyac.Miktar)

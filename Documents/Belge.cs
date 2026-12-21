@@ -16,10 +16,8 @@ namespace DepoSevkiyatSistemi.Documents
             Paket = paket ?? throw new ArgumentNullException(nameof(paket));
         }
 
-        // Alt sınıflar sadece içeriği yazar
         protected abstract string IcerikOlustur();
 
-        // Ortak iskelet: çizgiler, başlık, içerik
         public string Yazdir()
         {
             var sb = new StringBuilder();

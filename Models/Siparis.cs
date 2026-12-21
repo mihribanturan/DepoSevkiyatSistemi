@@ -17,7 +17,6 @@ namespace DepoSevkiyatSistemi.Models
         public bool Ekspres { get; }
         public SiparisDurumu Durum { get; private set; }
 
-        // Dışarıdan sadece okunabilir, ekleme sadece KalemEkle ile yapılır
         public IReadOnlyList<SiparisKalemi> Kalemler => _kalemler;
 
         public Siparis(string siparisNo, Musteri musteri, DateTime teslimTarihi, bool ekspres = false)

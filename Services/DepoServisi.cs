@@ -25,7 +25,7 @@ namespace DepoSevkiyatSistemi.Services
 
         public Urun UrunEkle(string barkod, string ad)
         {
-            var yeni = new Urun(0, barkod, ad);   // doğrulama (barkod, ad) burada çalışır
+            var yeni = new Urun(0, barkod, ad); 
             return _urunRepo.Ekle(yeni);
         }
 
@@ -47,7 +47,7 @@ namespace DepoSevkiyatSistemi.Services
 
         public void SiparisEkle(Siparis siparis)
         {
-            _siparisRepo.Ekle(siparis);   // aynı numara varsa GecersizSiparisException fırlar
+            _siparisRepo.Ekle(siparis);  
         }
 
         public List<Siparis> BekleyenSiparisleriGetir()
@@ -71,12 +71,10 @@ namespace DepoSevkiyatSistemi.Services
 
             var sirali = _rota.Optimize(satirlar);
 
-            // 3) Bellekteki partilerden düş ve durumu doğrula
             foreach (var satir in sirali)
                 satir.Parti.StoktanDus(satir.Miktar);
             siparis.DurumGuncelle(SiparisDurumu.Toplaniyor);
 
-            // 4) Stok düşümü ve sipariş durumu TEK transaction'da veritabanına yazılır
             try
             {
                 using var baglanti = VeriTabani.BaglantiAc();

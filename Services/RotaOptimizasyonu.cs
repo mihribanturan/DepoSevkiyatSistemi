@@ -7,7 +7,6 @@ namespace DepoSevkiyatSistemi.Services
 {
     public class RotaOptimizasyonu
     {
-        // Deponun giriş noktası (toplamaya buradan başlanır)
         private readonly Lokasyon _baslangic = new Lokasyon(1, 1);
 
         public List<ToplamaSatiri> Optimize(IEnumerable<ToplamaSatiri> satirlar)
@@ -18,7 +17,6 @@ namespace DepoSevkiyatSistemi.Services
 
             while (kalanlar.Count > 0)
             {
-                // Bulunduğum noktaya en yakın satırı seç
                 var enYakin = kalanlar
                     .OrderBy(s => simdiki.MesafeHesapla(s.Lokasyon))
                     .First();
@@ -30,7 +28,6 @@ namespace DepoSevkiyatSistemi.Services
             return sirali;
         }
 
-        // Sıralı rotanın toplam yürüme mesafesi (sunumda optimizasyonu kanıtlamak için)
         public int ToplamMesafe(IReadOnlyList<ToplamaSatiri> satirlar)
         {
             int toplam = 0;
